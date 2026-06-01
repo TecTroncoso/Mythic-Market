@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ShieldCheck, Zap, Info, ChevronRight, Gamepad2, ShoppingCart } from 'lucide-react';
+import Image from 'next/image';
+import { ShieldCheck, Zap, Info, ChevronRight, Gamepad2, ShoppingCart, HelpCircle } from 'lucide-react';
 
 const PRODUCTS = [
   { id: '1', name: '86 Diamonds', price: 1.49, bonus: '8 Diamonds', image: 'https://picsum.photos/seed/mlbb1/100/100' },
@@ -40,7 +41,7 @@ export default function MobileLegendsStore() {
   const selectedProductData = PRODUCTS.find(p => p.id === selectedProduct);
 
   return (
-    <div className="min-h-screen bg-[#0a0f1a] text-white font-sans selection:bg-[#ffaa00] selection:text-black pb-20">
+    <main className="min-h-screen bg-[#0a0f1a] text-white font-sans selection:bg-[#ffaa00] selection:text-black pb-20">
       {/* Navbar */}
       <header className="sticky top-0 z-50 bg-[#121824]/90 backdrop-blur-md border-b border-[#2a3441] shadow-2xl">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -49,7 +50,7 @@ export default function MobileLegendsStore() {
               <Gamepad2 className="text-white w-6 h-6" />
             </div>
             <h1 className="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-              EpicStore
+              Mythic Market
             </h1>
           </div>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
@@ -68,14 +69,14 @@ export default function MobileLegendsStore() {
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#182232] to-[#0a0f1a] border-b border-[#1c2534]">
         <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at center, #ffaa00 0%, transparent 70%)' }}></div>
-        <div className="max-w-6xl mx-auto px-4 py-16 relative flex flex-col md:flex-row items-center gap-8">
-          <img src="https://picsum.photos/seed/mlbbhero/200/200" alt="Mobile Legends" className="w-32 h-32 md:w-48 md:h-48 rounded-3xl shadow-[0_0_40px_rgba(255,170,0,0.3)] object-cover ring-4 ring-[#2a3441]" />
-          <div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 relative flex flex-col md:flex-row items-center gap-8">
+          <Image src="https://picsum.photos/seed/mlbbhero/200/200" alt="Mobile Legends: Bang Bang" width={200} height={200} className="w-32 h-32 md:w-48 md:h-48 rounded-3xl shadow-[0_0_40px_rgba(255,170,0,0.3)] object-cover ring-4 ring-[#2a3441]" referrerPolicy="no-referrer" />
+          <div className="text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1c2534] text-[#ffaa00] text-xs font-bold uppercase tracking-wider mb-4 border border-[#344050]">
               <Zap className="w-3 h-3" /> Entrega Instantánea
             </div>
             <h2 className="text-4xl md:text-5xl font-black mb-3 tracking-tight">Mobile Legends: Bang Bang</h2>
-            <p className="text-gray-400 max-w-xl text-lg">
+            <p className="text-gray-400 max-w-xl text-lg mx-auto md:mx-0">
               Recarga tus Diamantes y Twilight Pass de forma segura. Ingresa tu ID, elige la cantidad y paga mediante nuestros métodos seguros.
             </p>
           </div>
@@ -151,7 +152,7 @@ export default function MobileLegendsStore() {
                         {prod.bonus}
                       </div>
                     )}
-                    <img src={prod.image} alt={prod.name} className="w-12 h-12 md:w-16 md:h-16 mb-3 object-contain drop-shadow-lg" />
+                    <Image src={prod.image} alt={`Recarga de ${prod.name}`} width={64} height={64} className="w-12 h-12 md:w-16 md:h-16 mb-3 object-contain drop-shadow-lg" referrerPolicy="no-referrer" />
                     <span className="font-bold text-sm md:text-base text-center line-clamp-2 leading-tight mb-1">{prod.name}</span>
                     <span className={`text-xs font-medium ${isSelected ? 'text-[#ffaa00]' : 'text-gray-400'}`}>
                       US${prod.price.toFixed(2)}
@@ -162,6 +163,37 @@ export default function MobileLegendsStore() {
                   </button>
                 );
               })}
+            </div>
+          </section>
+
+          {/* FAQ Section */}
+          <section className="bg-[#121824] rounded-2xl p-6 md:p-8 border border-[#1c2534] shadow-xl">
+            <div className="flex items-center gap-3 mb-6">
+              <HelpCircle className="w-8 h-8 text-[#ffaa00]" />
+              <h3 className="text-2xl font-bold">Preguntas Frecuentes</h3>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="bg-[#0a0f1a] rounded-xl p-5 border border-[#2a3441]">
+                <h4 className="font-bold text-lg mb-2 text-white">¿Cuánto tiempo tarda en llegar mi recarga?</h4>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  Las recargas se procesan de forma instantánea. Generalmente, los diamantes o pases se reflejarán en tu cuenta de Mobile Legends en menos de 5 minutos una vez confirmado el pago.
+                </p>
+              </div>
+              
+              <div className="bg-[#0a0f1a] rounded-xl p-5 border border-[#2a3441]">
+                <h4 className="font-bold text-lg mb-2 text-white">¿Es seguro proveer mi User ID y Zone ID?</h4>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  Sí, es un proceso 100% seguro. Solo utilizamos tu User ID y Zone ID para conectarnos con los servidores oficiales y enviar los diamantes directamente a tu cuenta. <strong className="text-gray-300">Nunca te pediremos tu contraseña.</strong>
+                </p>
+              </div>
+              
+              <div className="bg-[#0a0f1a] rounded-xl p-5 border border-[#2a3441]">
+                <h4 className="font-bold text-lg mb-2 text-white">¿Qué métodos de pago aceptan?</h4>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  Aceptamos una gran variedad de métodos de pago seguros, incluyendo tarjetas de crédito, débito, PayPal, y opciones de pago locales dependiendo de tu región, garantizando tu comodidad y seguridad.
+                </p>
+              </div>
             </div>
           </section>
 
@@ -180,7 +212,7 @@ export default function MobileLegendsStore() {
               {selectedProductData ? (
                 <div className="space-y-4">
                   <div className="flex items-center gap-4 bg-[#0a0f1a] p-4 rounded-xl border border-[#2a3441]">
-                    <img src={selectedProductData.image} alt="Selected" className="w-12 h-12 rounded bg-[#1c2534]" />
+                    <Image src={selectedProductData.image} alt={`Resumen de ${selectedProductData.name}`} width={48} height={48} className="w-12 h-12 rounded bg-[#1c2534] object-contain" referrerPolicy="no-referrer" />
                     <div>
                       <div className="font-bold text-lg">{selectedProductData.name}</div>
                       <div className="text-sm text-gray-400">Mobile Legends</div>
@@ -246,6 +278,6 @@ export default function MobileLegendsStore() {
         </div>
 
       </div>
-    </div>
+    </main>
   );
 }
